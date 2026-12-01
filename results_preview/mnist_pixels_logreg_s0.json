@@ -1,0 +1,45 @@
+{
+ "name": "mnist_pixels_logreg_s0",
+ "dataset": "mnist",
+ "features": "pixels",
+ "learner": "logreg",
+ "tag": "",
+ "seed": 0,
+ "epochs": 2,
+ "lessons": 120000,
+ "batch": 32,
+ "uses_labels": true,
+ "diverged": false,
+ "online_stdp": false,
+ "settings": {
+  "lr": 0.01
+ },
+ "n_feat": 784,
+ "final_test_acc": 0.9159,
+ "best_test_acc": 0.9159,
+ "probe_acc": null,
+ "curve": [
+  {
+   "lessons": 30016,
+   "test_acc": 0.9062,
+   "train_reward": 0.8301572494669509
+  },
+  {
+   "lessons": 60000,
+   "test_acc": 0.9076,
+   "train_reward": 0.8691302027748132
+  },
+  {
+   "lessons": 90016,
+   "test_acc": 0.9121,
+   "train_reward": 0.8785647654584222
+  },
+  {
+   "lessons": 120000,
+   "test_acc": 0.9159,
+   "train_reward": 0.8775346851654215
+  }
+ ],
+ "seconds": 3.3,
+ "device": "cpu"
+}

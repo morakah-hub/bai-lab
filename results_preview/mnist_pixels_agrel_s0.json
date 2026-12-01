@@ -1,0 +1,45 @@
+{
+ "name": "mnist_pixels_agrel_s0",
+ "dataset": "mnist",
+ "features": "pixels",
+ "learner": "agrel",
+ "tag": "",
+ "seed": 0,
+ "epochs": 2,
+ "lessons": 120000,
+ "batch": 32,
+ "uses_labels": false,
+ "diverged": false,
+ "online_stdp": false,
+ "settings": {
+  "eta": 0.02
+ },
+ "n_feat": 784,
+ "final_test_acc": 0.9107,
+ "best_test_acc": 0.9107,
+ "probe_acc": null,
+ "curve": [
+  {
+   "lessons": 30016,
+   "test_acc": 0.861,
+   "train_reward": 0.6080090618336887
+  },
+  {
+   "lessons": 60000,
+   "test_acc": 0.8869,
+   "train_reward": 0.8318770010672358
+  },
+  {
+   "lessons": 90016,
+   "test_acc": 0.9014,
+   "train_reward": 0.8620735607675906
+  },
+  {
+   "lessons": 120000,
+   "test_acc": 0.9107,
+   "train_reward": 0.8735659018143009
+  }
+ ],
+ "seconds": 2.9,
+ "device": "cpu"
+}

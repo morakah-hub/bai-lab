@@ -1,0 +1,125 @@
+{
+ "name": "digits_stdp_agrel_sleep_s1",
+ "dataset": "digits",
+ "features": "stdp",
+ "learner": "agrel_sleep",
+ "tag": "",
+ "seed": 1,
+ "epochs": 40,
+ "lessons": 56000,
+ "batch": 32,
+ "uses_labels": false,
+ "diverged": false,
+ "online_stdp": false,
+ "settings": {
+  "eta": 0.1
+ },
+ "n_feat": 400,
+ "final_test_acc": 0.9596977329974811,
+ "best_test_acc": 0.9596977329974811,
+ "probe_acc": 0.9244332313537598,
+ "curve": [
+  {
+   "lessons": 2800,
+   "test_acc": 0.8136020151133502,
+   "train_reward": 0.7042857142857143
+  },
+  {
+   "lessons": 5600,
+   "test_acc": 0.906801007556675,
+   "train_reward": 0.8835714285714286
+  },
+  {
+   "lessons": 8400,
+   "test_acc": 0.9168765743073047,
+   "train_reward": 0.9067857142857143
+  },
+  {
+   "lessons": 11200,
+   "test_acc": 0.9219143576826196,
+   "train_reward": 0.9160714285714285
+  },
+  {
+   "lessons": 14000,
+   "test_acc": 0.9319899244332494,
+   "train_reward": 0.9253571428571429
+  },
+  {
+   "lessons": 16800,
+   "test_acc": 0.947103274559194,
+   "train_reward": 0.9339285714285714
+  },
+  {
+   "lessons": 19600,
+   "test_acc": 0.9445843828715366,
+   "train_reward": 0.9410714285714286
+  },
+  {
+   "lessons": 22400,
+   "test_acc": 0.9445843828715366,
+   "train_reward": 0.9428571428571428
+  },
+  {
+   "lessons": 25200,
+   "test_acc": 0.929471032745592,
+   "train_reward": 0.9389285714285714
+  },
+  {
+   "lessons": 28000,
+   "test_acc": 0.947103274559194,
+   "train_reward": 0.9442857142857143
+  },
+  {
+   "lessons": 30800,
+   "test_acc": 0.947103274559194,
+   "train_reward": 0.9421428571428572
+  },
+  {
+   "lessons": 33600,
+   "test_acc": 0.9345088161209067,
+   "train_reward": 0.9514285714285714
+  },
+  {
+   "lessons": 36400,
+   "test_acc": 0.9445843828715366,
+   "train_reward": 0.9482142857142857
+  },
+  {
+   "lessons": 39200,
+   "test_acc": 0.947103274559194,
+   "train_reward": 0.9507142857142857
+  },
+  {
+   "lessons": 42000,
+   "test_acc": 0.9571788413098237,
+   "train_reward": 0.9503571428571429
+  },
+  {
+   "lessons": 44800,
+   "test_acc": 0.947103274559194,
+   "train_reward": 0.9525
+  },
+  {
+   "lessons": 47600,
+   "test_acc": 0.9571788413098237,
+   "train_reward": 0.9507142857142857
+  },
+  {
+   "lessons": 50400,
+   "test_acc": 0.9571788413098237,
+   "train_reward": 0.9539285714285715
+  },
+  {
+   "lessons": 53200,
+   "test_acc": 0.9596977329974811,
+   "train_reward": 0.9578571428571429
+  },
+  {
+   "lessons": 56000,
+   "test_acc": 0.9596977329974811,
+   "train_reward": 0.955
+  }
+ ],
+ "seconds": 14.3,
+ "device": "cpu"
+}

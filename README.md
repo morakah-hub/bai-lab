@@ -1,0 +1,84 @@
+# bai lab: making the brain-like AI learn better from reward alone
+
+bai lab is the follow-up to bai. The old bai brain had 100,000 spiking neurons and learned only from "right" or "wrong". After 8 hours and about 52,000 lessons it plateaued at **30.2%** on 8×8 handwritten digits.
+
+This lab asks why it plateaued, and what fixes it, while keeping the same rule: **no correct answers are ever shown**. Each lesson is one image, one guess, and one right/wrong signal. The lab tests 18 reward-only methods on the same task, with the same lesson budget, against ceilings that do get the labels. Each method is brain-inspired, borrowed from modern AI, or a mix of the two.
+
+- Full results: [RESULTS.md](RESULTS.md) (generated from the result files)
+- The math for every method: [MATH.md](MATH.md)
+- Running it on the GPU desktop: [RUN_ON_PC.md](RUN_ON_PC.md)
+- Open problems: [PROBLEMS.md](PROBLEMS.md)
+
+## Headline (digits, 56,000 lessons, 3 seeds each, laptop CPU)
+
+| | test accuracy |
+|---|---|
+| Old bai brain (8 hours) | 30.2% |
+| Old bai rule, re-run small and fast here | 43.9% |
+| Same old rule, but on features learned by spike-timing plasticity | 85.6% |
+| Dopamine as a reward *prediction error* (actor-critic) | 96.9% |
+| Attention-gated reward learning (AGREL) + sleep replay | **98.0%** |
+| Fully spiking, fully local: STDP features + spiking AGREL with eligibility traces | 93.1% |
+| Ceiling: backprop network trained with the labels | 98.3% |
+
+![digits](results/figures/digits_bars.png)
+
+## What made the difference
+
+1. **Dopamine should report surprise, not just reward.** The old rule treated every right answer as equally good news, even ones the network already knew. Adding a critic that predicts the reward, and learning from reward minus prediction, gave the biggest single jump: the old rule on pixels gets 79%, actor-critic on pixels gets 97%.
+2. **Measure each neuron against its usual activity.** Spiking features fire for every image, so their raw activity barely changes between images. If each neuron is measured relative to its own average, actor-critic on random spiking features gets 95.3%. Without that, it collapses to 10.7%, and all 3 seeds blew up.
+3. **Telling the hidden layer what it did.** In AGREL, the chosen output sends "attention" feedback down the network, so the synapses that caused the choice get tagged, and dopamine then changes only those. A check in `tests/` shows this is exactly backpropagation for the chosen answer, computed from local signals. Reward-only AGREL reached 97.9%, about the same as the label-trained network.
+4. **Learned features beat random ones for the old rule.** The old brain's cortex never learned. Giving it a layer that teaches itself with spike-timing plasticity (no labels, no reward) took the old rule from 44% to 86%. That layer only worked once it had a retina-like ON/OFF front end. Without one, every digit looks the same to the neurons.
+5. **Sleep replay helps a little.** Replaying stored past lessons between real ones gave 98.0% vs 97.9% on digits. On a 10,000-image MNIST test it made a bigger difference: 89% vs 80%.
+
+**The honest catch:** digits are easy. A plain linear model trained with labels also gets 98%, so most methods here bunch up near the top. The old 30% was a real failure, but this dataset can't separate the good methods from each other. MNIST (60,000 images, 28×28) is the real test, and it's set up to run on the GPU desktop.
+
+## MNIST preview (laptop CPU, 1 seed, a short run; the full runs are for the PC)
+
+| method | passes over 60,000 images | test accuracy |
+|---|---|---|
+| Old rule on pixels | 2 | 31.1% |
+| Actor-critic (dopamine = prediction error) | 2 | 90.8% |
+| AGREL | 2 | 91.1% |
+| AGREL + sleep replay | 2 | **93.6%** |
+| Spiking AGREL (eligibility traces) | 1 | 89.3% |
+| Ceiling: logistic regression (labels) | 2 | 91.6% |
+| Ceiling: backprop MLP (labels) | 2 | 97.0% |
+
+On the harder task the old rule falls back to about 30%, close to where the old brain was. The best reward-only method already beats a label-trained linear model, but it's still about 3 points behind backprop.
+
+## Experiment B: why didn't learning during life help the ecosystem?
+
+The old ecosystem found that creatures learning during their life did no better than evolution alone. The guess: their world never changed, so evolution could simply hard-wire "eat food". `bailab/evolve_rules.py` tests this. Each step, a creature sees a red or blue item and decides whether to eat it. Food gives +1 and poison gives -1, and the best possible score is about +0.5 per step.
+
+| world | no learning (fixed) | hand-made reward rule | evolved learning rule |
+|---|---|---|---|
+| stable: same food color every life | +0.50 | +0.48 | +0.50 |
+| switching: food color picked at birth | 0.00 | +0.48 | +0.46 |
+| reversal: random at birth, flips halfway | 0.00 | +0.21 | +0.12 |
+
+- **Stable world:** learning is useless. That's the old ecosystem result again.
+- **Switching world:** a brain that can't learn scores zero, and a learning brain nearly maxes out.
+- **Reversal world:** learning, then *un*learning, is hard. This is the open problem. See [PROBLEMS.md](PROBLEMS.md).
+
+![life curves](results/figures/evolve_life_curves.png)
+
+## What's in the folder
+
+| path | contents |
+|---|---|
+| `bailab/core.py` | data loading, spiking neurons (LIF), spike encoding, surrogate gradient |
+| `bailab/features.py` | stage 1: pixels, random spiking layer (like old bai), self-teaching STDP layer |
+| `bailab/learners.py` | stage 2: every learning rule (old rule, actor-critic, AGREL, sleep replay, spiking AGREL, e-prop, surrogate gradients, ceilings) |
+| `bailab/run.py` | runs one experiment and saves `results/<name>.json` |
+| `bailab/grid.py` | the full list of experiments (skips finished ones, so it's safe to stop and restart) |
+| `bailab/evolve_rules.py` | Experiment B |
+| `bailab/report.py` | builds RESULTS.md and the charts |
+| `tests/` | 5 checks, including that AGREL equals backprop of the chosen output |
+| `scripts/` | PowerShell: setup, flash-drive prep, run digits / MNIST / evolution / everything |
+| `results_preview/` | the short MNIST runs from the laptop CPU, listed in this README |
+| `data/` | 8×8 UCI digits (CC BY 4.0) and MNIST, included so the PC needs no internet |
+
+## How it was made
+
+Mo directed the project and chose what to try. The code was written with Claude from the papers' equations (sources in MATH.md); no code was copied from the papers. All numbers come from the saved result files.

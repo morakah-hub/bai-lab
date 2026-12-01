@@ -1,0 +1,35 @@
+{
+ "name": "digits_random_actor_critic_nocenter_s2",
+ "dataset": "digits",
+ "features": "random",
+ "learner": "actor_critic",
+ "tag": "nocenter",
+ "seed": 2,
+ "epochs": 40,
+ "lessons": 6880,
+ "batch": 32,
+ "uses_labels": false,
+ "diverged": true,
+ "online_stdp": false,
+ "settings": {
+  "center": false
+ },
+ "n_feat": 400,
+ "final_test_acc": 0.10327455919395466,
+ "best_test_acc": 0.10327455919395466,
+ "probe_acc": 0.9596977233886719,
+ "curve": [
+  {
+   "lessons": 2800,
+   "test_acc": 0.10327455919395466,
+   "train_reward": 0.10214285714285715
+  },
+  {
+   "lessons": 5600,
+   "test_acc": 0.10327455919395466,
+   "train_reward": 0.1
+  }
+ ],
+ "seconds": 4.5,
+ "device": "cpu"
+}

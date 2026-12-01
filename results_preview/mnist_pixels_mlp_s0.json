@@ -1,0 +1,45 @@
+{
+ "name": "mnist_pixels_mlp_s0",
+ "dataset": "mnist",
+ "features": "pixels",
+ "learner": "mlp",
+ "tag": "",
+ "seed": 0,
+ "epochs": 2,
+ "lessons": 120000,
+ "batch": 32,
+ "uses_labels": true,
+ "diverged": false,
+ "online_stdp": false,
+ "settings": {
+  "lr": 0.001
+ },
+ "n_feat": 784,
+ "final_test_acc": 0.9697,
+ "best_test_acc": 0.9697,
+ "probe_acc": null,
+ "curve": [
+  {
+   "lessons": 30016,
+   "test_acc": 0.9451,
+   "train_reward": 0.8228611407249466
+  },
+  {
+   "lessons": 60000,
+   "test_acc": 0.9602,
+   "train_reward": 0.9139541088580576
+  },
+  {
+   "lessons": 90016,
+   "test_acc": 0.9659,
+   "train_reward": 0.9412646588486141
+  },
+  {
+   "lessons": 120000,
+   "test_acc": 0.9697,
+   "train_reward": 0.9487726787620064
+  }
+ ],
+ "seconds": 7.5,
+ "device": "cpu"
+}
