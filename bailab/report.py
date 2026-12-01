@@ -132,7 +132,8 @@ def evolve_section(out, figdir):
         fig.tight_layout()
         os.makedirs(figdir, exist_ok=True)
         fig.savefig(os.path.join(figdir, "evolve_life_curves.png"), dpi=130); plt.close(fig)
-        lines += ["", "![life curves](results/figures/evolve_life_curves.png)"]
+        lines += ["", f"Reward at each step of life, one seed ({os.path.basename(files[-1])}):", "",
+                  "![life curves](results/figures/evolve_life_curves.png)"]
     except Exception:
         pass
     return lines

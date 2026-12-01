@@ -39,14 +39,13 @@ Look for **`CUDA: yes, NVIDIA GeForce RTX 3060 Ti`** in the output. If it says `
 
 ## Step 3: run
 
+The standard experiments are already done (in the cloud workspace, on CPU): digits with 3 seeds, MNIST with 1 seed, and evolution at 2,000 generations with 3 seeds. The scripts skip finished runs, so the PC is for **bigger** jobs:
+
 | command | what it does | time on the PC (estimate) |
 |---|---|---|
-| `scripts\run_digits.ps1` | all digit experiments, 3 seeds (already done on the laptop, skips finished ones) | 0-20 min |
-| `scripts\run_evolve.ps1` | Experiment B, 2,000 generations, 3 seeds | 15-40 min |
-| `scripts\run_mnist.ps1` | the MNIST experiments: 60,000 images, 5 passes each | a few hours |
-| `scripts\run_everything.ps1` | all of the above, then the report | leave it overnight |
-
-Run each one with `powershell -ExecutionPolicy Bypass -File <script>`.
+| `.venv\Scripts\python.exe -m bailab.grid --dataset mnist --seeds 1 2` | MNIST with 2 more seeds, so the numbers have error bars | a few hours |
+| the big STDP run under "Bigger brains" below | 6,400 self-taught neurons, to break the 83% feature ceiling | a few hours |
+| `scripts\run_everything.ps1` | re-checks everything, then rebuilds the report | minutes (all skipped) |
 
 - You can stop any run with Ctrl+C and start it again. Finished runs are skipped.
 - Keep the window open and the PC from sleeping (Settings › System › Power › Sleep: Never, while it runs).

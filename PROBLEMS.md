@@ -4,7 +4,7 @@ Each problem is written as a concept first, with the technical detail after. If 
 
 ## 1. Learning, then unlearning (Experiment B, the reversal world)
 
-**The concept.** A creature is born and learns "red is food". Halfway through its life the world flips, and now red is poison. A good brain has to notice it was wrong and forget the old habit fast. Our evolved brains learn the first rule fine, but after the flip they recover only partly: +0.12 to +0.21 per step, against +0.48 when nothing flips.
+**The concept.** A creature is born and learns "red is food". Halfway through its life the world flips, and now red is poison. A good brain has to notice it was wrong and forget the old habit fast. After 2,000 generations (3 seeds), the evolved rule scores +0.38 per step and the hand-made rule +0.31, against about +0.49 when nothing flips. In one seed the evolved brain relearns within about 8 steps of the flip, so evolution *can* find "unlearning", but not reliably yet.
 
 **What the brain has now.** A single set of weights. Dopamine (the taste) nudges them one step at a time.
 
@@ -25,7 +25,7 @@ On digits, AGREL reached 94–98% and e-prop 55–77%, and e-prop sometimes blew
 
 ## 3. Self-taught features on bigger images (STDP on MNIST)
 
-**The concept.** The STDP layer teaches itself what strokes look like, with no labels and no reward. It works on 8×8 digits, where a perfect readout of it reaches 95%. On 28×28 MNIST, a quick test with 400 neurons and one pass only reached 73%. The published version (Diehl & Cook) used 6,400 neurons and several passes over the data to reach 95%. That's a GPU job.
+**The concept.** The STDP layer teaches itself what strokes look like, with no labels and no reward. It works on 8×8 digits, where a perfect readout of it reaches 95%. On 28×28 MNIST, 1,600 neurons and 2 passes reach 83%, and every reward learner on top of them lands right at that ceiling, so the features are the bottleneck. The published version (Diehl & Cook) used 6,400 neurons and several passes over the data to reach 95%. That's a GPU job.
 
 **Question.** Real visual cortex doesn't look at the whole image at once: each neuron sees a small patch (convolution, receptive fields). Should the STDP layer learn small patch detectors first, like edges, and combine them later? Mozafari et al. did that with spikes and reward and reached 97.2% on MNIST.
 
@@ -37,4 +37,4 @@ On digits, AGREL reached 94–98% and e-prop 55–77%, and e-prop sometimes blew
 
 ## 5. The big one: does any of this get past a backprop network on hard tasks?
 
-On MNIST, the best reward-only method reached 93.6% after 2 passes, and a backprop network with labels got 97.0%. Pozzi et al. report Q-AGREL nearly matching backprop when given more time. The PC runs will show how much of the gap closes.
+On MNIST (5 passes), the best reward-only methods reached 95.2–95.5%, and a backprop network with labels got 97.6%. Pozzi et al. report Q-AGREL nearly matching backprop when given more time. The PC runs will show how much of the gap closes.

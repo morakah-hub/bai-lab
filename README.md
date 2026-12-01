@@ -29,37 +29,45 @@ This lab asks why it plateaued, and what fixes it, while keeping the same rule: 
 2. **Measure each neuron against its usual activity.** Spiking features fire for every image, so their raw activity barely changes between images. If each neuron is measured relative to its own average, actor-critic on random spiking features gets 95.3%. Without that, it collapses to 10.7%, and all 3 seeds blew up.
 3. **Telling the hidden layer what it did.** In AGREL, the chosen output sends "attention" feedback down the network, so the synapses that caused the choice get tagged, and dopamine then changes only those. A check in `tests/` shows this is exactly backpropagation for the chosen answer, computed from local signals. Reward-only AGREL reached 97.9%, about the same as the label-trained network.
 4. **Learned features beat random ones for the old rule.** The old brain's cortex never learned. Giving it a layer that teaches itself with spike-timing plasticity (no labels, no reward) took the old rule from 44% to 86%. That layer only worked once it had a retina-like ON/OFF front end. Without one, every digit looks the same to the neurons.
-5. **Sleep replay helps a little.** Replaying stored past lessons between real ones gave 98.0% vs 97.9% on digits. On a 10,000-image MNIST test it made a bigger difference: 89% vs 80%.
+5. **Sleep replay helps.** Replaying stored past lessons between real ones gave 98.0% vs 97.9% on digits, and 95.2% vs 93.2% on MNIST.
 
-**The honest catch:** digits are easy. A plain linear model trained with labels also gets 98%, so most methods here bunch up near the top. The old 30% was a real failure, but this dataset can't separate the good methods from each other. MNIST (60,000 images, 28×28) is the real test, and it's set up to run on the GPU desktop.
+**The honest catch:** digits are easy. A plain linear model trained with labels also gets 98%, so most methods here bunch up near the top. The old 30% was a real failure, but this dataset can't separate the good methods from each other. MNIST (60,000 images, 28×28) is the real test; results below.
 
-## MNIST preview (laptop CPU, 1 seed, a short run; the full runs are for the PC)
+## MNIST (60,000 training images, 5 passes, 1 seed, CPU in the cloud workspace)
 
-| method | passes over 60,000 images | test accuracy |
+| method | learns from | MNIST test accuracy |
 |---|---|---|
-| Old rule on pixels | 2 | 31.1% |
-| Actor-critic (dopamine = prediction error) | 2 | 90.8% |
-| AGREL | 2 | 91.1% |
-| AGREL + sleep replay | 2 | **93.6%** |
-| Spiking AGREL (eligibility traces) | 1 | 89.3% |
-| Ceiling: logistic regression (labels) | 2 | 91.6% |
-| Ceiling: backprop MLP (labels) | 2 | 97.0% |
+| Old bai rule on a random spiking layer (like the old brain) | right/wrong | 13.8% |
+| Old rule + self-taught STDP features | right/wrong | 65.5% |
+| Actor-critic + STDP features | right/wrong | 82.2% |
+| Reward e-prop (spiking, symmetric feedback) | right/wrong | 84.7% |
+| Spiking AGREL (eligibility traces, all local) | right/wrong | 93.1% |
+| AGREL + sleep replay | right/wrong | 95.2% |
+| Hybrid: spiking net with surrogate gradients | right/wrong | **95.5%** |
+| Ceiling: logistic regression | labels | 92.7% |
+| Ceiling: backprop MLP | labels | 97.6% |
+| Ceiling: spiking net with surrogate gradients | labels | 97.7% |
 
-On the harder task the old rule falls back to about 30%, close to where the old brain was. The best reward-only method already beats a label-trained linear model, but it's still about 3 points behind backprop.
+What MNIST shows that digits couldn't:
+- **The old rule really does collapse on a harder task: 13.8%.** That's even worse than the old brain's 30% on the easy digits.
+- **A fully local spiking learner, told only right or wrong, matches a linear model that's given the answers:** spiking AGREL gets 93.1% vs 92.7%. The best reward-only methods (95.2–95.5%) are about 2 points behind backprop.
+- **The self-taught STDP features are now the bottleneck.** With 1,600 neurons and 2 passes, a perfect label-trained readout of them only reaches about 83%. Every reward learner on top of them lands at 79–84%, right at that ceiling, so the learners are using nearly all of what the features hold. Diehl & Cook used 6,400 neurons and more passes to reach 95%, which is the next job for the GPU desktop (PROBLEMS.md #3).
 
 ## Experiment B: why didn't learning during life help the ecosystem?
 
 The old ecosystem found that creatures learning during their life did no better than evolution alone. The guess: their world never changed, so evolution could simply hard-wire "eat food". `bailab/evolve_rules.py` tests this. Each step, a creature sees a red or blue item and decides whether to eat it. Food gives +1 and poison gives -1, and the best possible score is about +0.5 per step.
 
+2,000 generations, 3 seeds, averaged:
+
 | world | no learning (fixed) | hand-made reward rule | evolved learning rule |
 |---|---|---|---|
-| stable: same food color every life | +0.50 | +0.48 | +0.50 |
-| switching: food color picked at birth | 0.00 | +0.48 | +0.46 |
-| reversal: random at birth, flips halfway | 0.00 | +0.21 | +0.12 |
+| stable: same food color every life | +0.50 | +0.50 | +0.50 |
+| switching: food color picked at birth | 0.00 | +0.49 | +0.49 |
+| reversal: random at birth, flips halfway | 0.00 | +0.31 | **+0.38** |
 
 - **Stable world:** learning is useless. That's the old ecosystem result again.
-- **Switching world:** a brain that can't learn scores zero, and a learning brain nearly maxes out.
-- **Reversal world:** learning, then *un*learning, is hard. This is the open problem. See [PROBLEMS.md](PROBLEMS.md).
+- **Switching world:** a brain that can't learn scores zero, and a learning brain nearly maxes out within about 6 steps of life.
+- **Reversal world:** learning, then *un*learning, is the hard part. The hand-made rule only partly recovers after the flip. Evolution found a rule that does in some runs: in the seed plotted below, it relearns in about 8 steps after the flip. On average, though, it's still short of +0.5. See [PROBLEMS.md](PROBLEMS.md) #1.
 
 ![life curves](results/figures/evolve_life_curves.png)
 
@@ -76,7 +84,7 @@ The old ecosystem found that creatures learning during their life did no better 
 | `bailab/report.py` | builds RESULTS.md and the charts |
 | `tests/` | 5 checks, including that AGREL equals backprop of the chosen output |
 | `scripts/` | PowerShell: setup, flash-drive prep, run digits / MNIST / evolution / everything |
-| `results_preview/` | the short MNIST runs from the laptop CPU, listed in this README |
+| `results_preview/` | the first short MNIST runs (2 passes), kept for reference |
 | `data/` | 8×8 UCI digits (CC BY 4.0) and MNIST, included so the PC needs no internet |
 
 ## How it was made

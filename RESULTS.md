@@ -36,20 +36,45 @@ Seeds per row: 3. *Feature probe: a label-trained readout on the same features, 
 ![digits_bars.png](results/figures/digits_bars.png)
 ![digits_curves.png](results/figures/digits_curves.png)
 
+## mnist
+
+| method | features | learns from | final test accuracy | best | feature probe* | lessons | time per run |
+|---|---|---|---|---|---|---|---|
+| Old bai, replicated small | random | right/wrong only | 13.8% | 13.9% | 95.2% | 300,000 | 273 s |
+| Old rule + STDP features | stdp | right/wrong only | 65.5% | 68.8% | 83.5% | 300,000 | 905 s |
+| Actor-critic + STDP features | stdp | right/wrong only | 82.2% | 82.2% | 83.3% | 300,000 | 937 s |
+| AGREL (attention-gated), 1 hidden layer | pixels | right/wrong only | 93.2% | 93.2% | - | 300,000 | 10 s |
+| AGREL + sleep replay | pixels | right/wrong only | 95.2% | 95.2% | - | 300,000 | 20 s |
+| AGREL + STDP features + sleep replay | stdp | right/wrong only | 83.7% | 83.8% | 83.2% | 300,000 | 952 s |
+| Spiking AGREL (eligibility traces) | pixels | right/wrong only | 93.1% | 93.1% | - | 300,000 | 108 s |
+| Spiking AGREL + STDP features (all spiking, all local) | stdp | right/wrong only | 78.7% | 79.9% | 83.6% | 300,000 | 1133 s |
+| Reward e-prop, symmetric feedback | pixels | right/wrong only | 84.7% | 84.7% | - | 300,000 | 106 s |
+| Hybrid: spiking net, surrogate gradients, reward only | pixels | right/wrong only | 95.5% | 95.7% | - | 300,000 | 180 s |
+| CEILING: logistic regression (uses labels) | pixels | labels (ceiling) | 92.7% | 92.7% | - | 300,000 | 15 s |
+| CEILING: backprop MLP (uses labels) | pixels | labels (ceiling) | 97.6% | 97.7% | - | 300,000 | 17 s |
+| CEILING: spiking net, surrogate gradients (uses labels) | pixels | labels (ceiling) | 97.7% | 97.9% | - | 300,000 | 187 s |
+
+Seeds per row: 1. *Feature probe: a label-trained readout on the same features, i.e. the most a perfect readout could get. It is a diagnostic, not a reward-only result.
+
+![mnist_bars.png](results/figures/mnist_bars.png)
+![mnist_curves.png](results/figures/mnist_curves.png)
+
 ## Experiment B: when does learning during life pay off?
 
-Evolution strategy, 400 generations, population 256, 1 seed(s), averaged. Score = average taste per step (+1 food eaten, -1 poison eaten). The best possible is about +0.5, because half the items are food.
+Evolution strategy, 2000 generations, population 256, 3 seed(s), averaged. Score = average taste per step (+1 food eaten, -1 poison eaten). The best possible is about +0.5, because half the items are food.
 
 | world | brain | score | first quarter of life | last quarter of life |
 |---|---|---|---|---|
-| stable | fixed | +0.503 | +0.504 | +0.509 |
-| stable | hand_rule | +0.483 | +0.494 | +0.445 |
-| stable | evolved | +0.498 | +0.496 | +0.501 |
-| switching | fixed | -0.001 | -0.000 | +0.002 |
-| switching | hand_rule | +0.481 | +0.445 | +0.483 |
-| switching | evolved | +0.464 | +0.376 | +0.491 |
-| reversal | fixed | -0.000 | -0.002 | +0.004 |
-| reversal | hand_rule | +0.214 | +0.153 | +0.276 |
-| reversal | evolved | +0.124 | +0.045 | +0.279 |
+| stable | fixed | +0.501 | +0.501 | +0.502 |
+| stable | hand_rule | +0.500 | +0.499 | +0.496 |
+| stable | evolved | +0.500 | +0.498 | +0.499 |
+| switching | fixed | -0.001 | -0.000 | -0.000 |
+| switching | hand_rule | +0.490 | +0.454 | +0.500 |
+| switching | evolved | +0.490 | +0.464 | +0.501 |
+| reversal | fixed | -0.001 | -0.002 | -0.002 |
+| reversal | hand_rule | +0.311 | +0.286 | +0.399 |
+| reversal | evolved | +0.378 | +0.402 | +0.426 |
+
+Reward at each step of life, one seed (evolve_rules_s2.json):
 
 ![life curves](results/figures/evolve_life_curves.png)
