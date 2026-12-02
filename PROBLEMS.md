@@ -25,7 +25,7 @@ On digits, AGREL reached 94–98% and e-prop 55–77%, and e-prop sometimes blew
 
 ## 3. Self-taught features on bigger images (STDP on MNIST)
 
-**The concept.** The STDP layer teaches itself what strokes look like, with no labels and no reward. It works on 8×8 digits, where a perfect readout of it reaches 95%. On 28×28 MNIST, 1,600 neurons and 2 passes reach 83%, and every reward learner on top of them lands right at that ceiling, so the features are the bottleneck. The published version (Diehl & Cook) used 6,400 neurons and several passes over the data to reach 95%. That's a GPU job.
+**The concept.** The STDP layer teaches itself what strokes look like, with no labels and no reward. It works on 8×8 digits, where a perfect readout of it reaches 95%. On 28×28 MNIST, 1,600 neurons and 2 passes reach 83%, and every reward learner on top of them lands right at that ceiling, so the features are the bottleneck. The published version (Diehl & Cook) used 6,400 neurons and several passes over the data to reach 95%. A first GPU run at that size (6,400 neurons, 3 passes, AGREL + sleep, eta 0.05) failed: the reward learner's weights blew up after 224 lessons, and a readout of the bigger layer's features reached only 78.3%, below the 1,600-neuron layer. Untested next steps: a smaller step size for the bigger layer, and more STDP passes.
 
 **Question.** Real visual cortex doesn't look at the whole image at once: each neuron sees a small patch (convolution, receptive fields). Should the STDP layer learn small patch detectors first, like edges, and combine them later? Mozafari et al. did that with spikes and reward and reached 97.2% on MNIST.
 
@@ -37,4 +37,4 @@ On digits, AGREL reached 94–98% and e-prop 55–77%, and e-prop sometimes blew
 
 ## 5. The big one: does any of this get past a backprop network on hard tasks?
 
-On MNIST (5 passes), the best reward-only methods reached 95.2–95.5%, and a backprop network with labels got 97.6%. Pozzi et al. report Q-AGREL nearly matching backprop when given more time. The PC runs will show how much of the gap closes.
+On MNIST (5 passes, 3 seeds), the best reward-only method, AGREL + sleep replay, reached 95.3% ± 0.2, and a backprop network with labels got 97.7% ± 0.1. Pozzi et al. report Q-AGREL nearly matching backprop when given more time; longer runs would test whether the gap closes.

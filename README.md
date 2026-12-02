@@ -29,29 +29,32 @@ This lab asks why it plateaued, and what fixes it, while keeping the same rule: 
 2. **Measure each neuron against its usual activity.** Spiking features fire for every image, so their raw activity barely changes between images. If each neuron is measured relative to its own average, actor-critic on random spiking features gets 95.3%. Without that, it collapses to 10.7%, and all 3 seeds blew up.
 3. **Telling the hidden layer what it did.** In AGREL, the chosen output sends "attention" feedback down the network, so the synapses that caused the choice get tagged, and dopamine then changes only those. A check in `tests/` shows this is exactly backpropagation for the chosen answer, computed from local signals. Reward-only AGREL reached 97.9%, about the same as the label-trained network.
 4. **Learned features beat random ones for the old rule.** The old brain's cortex never learned. Giving it a layer that teaches itself with spike-timing plasticity (no labels, no reward) took the old rule from 44% to 86%. That layer only worked once it had a retina-like ON/OFF front end. Without one, every digit looks the same to the neurons.
-5. **Sleep replay helps.** Replaying stored past lessons between real ones gave 98.0% vs 97.9% on digits, and 95.2% vs 93.2% on MNIST.
+5. **Sleep replay helps.** Replaying stored past lessons between real ones gave 98.0% vs 97.9% on digits, and 95.3% vs 93.2% on MNIST (3 seeds).
 
 **The honest catch:** digits are easy. A plain linear model trained with labels also gets 98%, so most methods here bunch up near the top. The old 30% was a real failure, but this dataset can't separate the good methods from each other. MNIST (60,000 images, 28×28) is the real test; results below.
 
-## MNIST (60,000 training images, 5 passes, 1 seed, CPU in the cloud workspace)
+## MNIST (60,000 training images, 5 passes, 3 seeds each)
+
+Seed 0 ran on CPU in the cloud workspace, seeds 1 and 2 on the GPU desktop (RTX 3060 Ti). Mean ± standard deviation over the 3 seeds; full table in [RESULTS.md](RESULTS.md).
 
 | method | learns from | MNIST test accuracy |
 |---|---|---|
-| Old bai rule on a random spiking layer (like the old brain) | right/wrong | 13.8% |
-| Old rule + self-taught STDP features | right/wrong | 65.5% |
-| Actor-critic + STDP features | right/wrong | 82.2% |
-| Reward e-prop (spiking, symmetric feedback) | right/wrong | 84.7% |
-| Spiking AGREL (eligibility traces, all local) | right/wrong | 93.1% |
-| AGREL + sleep replay | right/wrong | 95.2% |
-| Hybrid: spiking net with surrogate gradients | right/wrong | **95.5%** |
-| Ceiling: logistic regression | labels | 92.7% |
-| Ceiling: backprop MLP | labels | 97.6% |
-| Ceiling: spiking net with surrogate gradients | labels | 97.7% |
+| Old bai rule on a random spiking layer (like the old brain) | right/wrong | 13.9% ± 0.7 |
+| Old rule + self-taught STDP features | right/wrong | 65.1% ± 0.6 |
+| Actor-critic + STDP features | right/wrong | 82.1% ± 0.2 |
+| Reward e-prop (spiking, symmetric feedback) | right/wrong | 78.9% ± 5.0 |
+| Spiking AGREL (eligibility traces, all local) | right/wrong | 93.0% ± 0.3 |
+| AGREL + sleep replay | right/wrong | **95.3% ± 0.2** |
+| Hybrid: spiking net with surrogate gradients | right/wrong | 92.0% ± 5.5 |
+| Ceiling: logistic regression | labels | 92.5% ± 0.2 |
+| Ceiling: backprop MLP | labels | 97.7% ± 0.1 |
+| Ceiling: spiking net with surrogate gradients | labels | 97.7% ± 0.2 |
 
 What MNIST shows that digits couldn't:
-- **The old rule really does collapse on a harder task: 13.8%.** That's even worse than the old brain's 30% on the easy digits.
-- **A fully local spiking learner, told only right or wrong, matches a linear model that's given the answers:** spiking AGREL gets 93.1% vs 92.7%. The best reward-only methods (95.2–95.5%) are about 2 points behind backprop.
-- **The self-taught STDP features are now the bottleneck.** With 1,600 neurons and 2 passes, a perfect label-trained readout of them only reaches about 83%. Every reward learner on top of them lands at 79–84%, right at that ceiling, so the learners are using nearly all of what the features hold. Diehl & Cook used 6,400 neurons and more passes to reach 95%, which is the next job for the GPU desktop (PROBLEMS.md #3).
+- **The old rule really does collapse on a harder task: 13.9%.** That's even worse than the old brain's 30% on the easy digits.
+- **A fully local spiking learner, told only right or wrong, matches a linear model that's given the answers:** spiking AGREL gets 93.0% vs 92.5%, on all 3 seeds. The best reward-only method, AGREL + sleep replay (95.3%), is about 2.4 points behind backprop.
+- **More seeds changed one conclusion.** With 1 seed the hybrid (surrogate gradients, reward only) looked best at 95.5%. Its 3 seeds gave 95.5%, 85.7% and 94.9%, so it is not reliable; e-prop varies the same way (84.7%, 75.8%, 76.1%). AGREL + sleep replay is both the best and the most consistent.
+- **The self-taught STDP features are now the bottleneck.** With 1,600 neurons and 2 passes, a perfect label-trained readout of them only reaches about 83%. Every reward learner on top of them lands at 79–84%, right at that ceiling. A first try at the published size (Diehl & Cook: 6,400 neurons, 95%) failed: with 6,400 neurons, 3 STDP passes and AGREL + sleep at the usual step size (eta 0.05), the weights blew up after 224 lessons, and the probe of those features was 78.3%, below the 1,600-neuron layer (PROBLEMS.md #3).
 
 ## Experiment B: why didn't learning during life help the ecosystem?
 
