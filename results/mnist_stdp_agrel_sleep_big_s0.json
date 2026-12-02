@@ -1,0 +1,30 @@
+{
+ "name": "mnist_stdp_agrel_sleep_big_s0",
+ "dataset": "mnist",
+ "features": "stdp",
+ "learner": "agrel_sleep",
+ "tag": "big",
+ "seed": 0,
+ "epochs": 5,
+ "lessons": 224,
+ "batch": 32,
+ "uses_labels": false,
+ "diverged": true,
+ "online_stdp": false,
+ "settings": {
+  "eta": 0.05
+ },
+ "n_feat": 6400,
+ "final_test_acc": 0.0,
+ "best_test_acc": 0.0,
+ "probe_acc": 0.7825999855995178,
+ "curve": [
+  {
+   "lessons": 224,
+   "test_acc": 0.0,
+   "train_reward": 0.0
+  }
+ ],
+ "seconds": 124.7,
+ "device": "cuda"
+}

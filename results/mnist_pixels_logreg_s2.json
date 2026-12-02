@@ -1,0 +1,123 @@
+{
+ "name": "mnist_pixels_logreg_s2",
+ "dataset": "mnist",
+ "features": "pixels",
+ "learner": "logreg",
+ "tag": "",
+ "seed": 2,
+ "epochs": 5,
+ "lessons": 300000,
+ "batch": 32,
+ "uses_labels": true,
+ "diverged": false,
+ "online_stdp": false,
+ "settings": {},
+ "n_feat": 784,
+ "final_test_acc": 0.9255,
+ "best_test_acc": 0.9263,
+ "probe_acc": null,
+ "curve": [
+  {
+   "lessons": 15008,
+   "test_acc": 0.8907,
+   "train_reward": 0.5804904051172708
+  },
+  {
+   "lessons": 30016,
+   "test_acc": 0.9071,
+   "train_reward": 0.7643256929637526
+  },
+  {
+   "lessons": 45024,
+   "test_acc": 0.9129,
+   "train_reward": 0.808702025586354
+  },
+  {
+   "lessons": 60000,
+   "test_acc": 0.9159,
+   "train_reward": 0.8272569444444444
+  },
+  {
+   "lessons": 75008,
+   "test_acc": 0.9167,
+   "train_reward": 0.83215618336887
+  },
+  {
+   "lessons": 90016,
+   "test_acc": 0.9189,
+   "train_reward": 0.8442164179104478
+  },
+  {
+   "lessons": 105024,
+   "test_acc": 0.9204,
+   "train_reward": 0.8486140724946695
+  },
+  {
+   "lessons": 120000,
+   "test_acc": 0.9202,
+   "train_reward": 0.8500267094017094
+  },
+  {
+   "lessons": 135008,
+   "test_acc": 0.923,
+   "train_reward": 0.849680170575693
+  },
+  {
+   "lessons": 150016,
+   "test_acc": 0.9235,
+   "train_reward": 0.8629397654584222
+  },
+  {
+   "lessons": 165024,
+   "test_acc": 0.9224,
+   "train_reward": 0.8588752665245203
+  },
+  {
+   "lessons": 180000,
+   "test_acc": 0.9251,
+   "train_reward": 0.8625133547008547
+  },
+  {
+   "lessons": 195008,
+   "test_acc": 0.9244,
+   "train_reward": 0.8616071428571429
+  },
+  {
+   "lessons": 210016,
+   "test_acc": 0.9217,
+   "train_reward": 0.8668043710021321
+  },
+  {
+   "lessons": 225024,
+   "test_acc": 0.9263,
+   "train_reward": 0.8681369936034116
+  },
+  {
+   "lessons": 240000,
+   "test_acc": 0.926,
+   "train_reward": 0.8709935897435898
+  },
+  {
+   "lessons": 255008,
+   "test_acc": 0.9259,
+   "train_reward": 0.8736007462686567
+  },
+  {
+   "lessons": 270016,
+   "test_acc": 0.9249,
+   "train_reward": 0.8702691897654584
+  },
+  {
+   "lessons": 285024,
+   "test_acc": 0.9259,
+   "train_reward": 0.871202025586354
+  },
+  {
+   "lessons": 300000,
+   "test_acc": 0.9255,
+   "train_reward": 0.8757345085470085
+  }
+ ],
+ "seconds": 13.1,
+ "device": "cuda"
+}

@@ -40,21 +40,21 @@ Seeds per row: 3. *Feature probe: a label-trained readout on the same features, 
 
 | method | features | learns from | final test accuracy | best | feature probe* | lessons | time per run |
 |---|---|---|---|---|---|---|---|
-| Old bai, replicated small | random | right/wrong only | 13.8% | 13.9% | 95.2% | 300,000 | 273 s |
-| Old rule + STDP features | stdp | right/wrong only | 65.5% | 68.8% | 83.5% | 300,000 | 905 s |
-| Actor-critic + STDP features | stdp | right/wrong only | 82.2% | 82.2% | 83.3% | 300,000 | 937 s |
-| AGREL (attention-gated), 1 hidden layer | pixels | right/wrong only | 93.2% | 93.2% | - | 300,000 | 10 s |
-| AGREL + sleep replay | pixels | right/wrong only | 95.2% | 95.2% | - | 300,000 | 20 s |
-| AGREL + STDP features + sleep replay | stdp | right/wrong only | 83.7% | 83.8% | 83.2% | 300,000 | 952 s |
-| Spiking AGREL (eligibility traces) | pixels | right/wrong only | 93.1% | 93.1% | - | 300,000 | 108 s |
-| Spiking AGREL + STDP features (all spiking, all local) | stdp | right/wrong only | 78.7% | 79.9% | 83.6% | 300,000 | 1133 s |
-| Reward e-prop, symmetric feedback | pixels | right/wrong only | 84.7% | 84.7% | - | 300,000 | 106 s |
-| Hybrid: spiking net, surrogate gradients, reward only | pixels | right/wrong only | 95.5% | 95.7% | - | 300,000 | 180 s |
-| CEILING: logistic regression (uses labels) | pixels | labels (ceiling) | 92.7% | 92.7% | - | 300,000 | 15 s |
-| CEILING: backprop MLP (uses labels) | pixels | labels (ceiling) | 97.6% | 97.7% | - | 300,000 | 17 s |
-| CEILING: spiking net, surrogate gradients (uses labels) | pixels | labels (ceiling) | 97.7% | 97.9% | - | 300,000 | 187 s |
+| Old bai, replicated small | random | right/wrong only | 13.9% ± 0.7% | 18.4% ± 4.8% | 95.4% ± 0.2% | 300,000 | 143 s |
+| Old rule + STDP features | stdp | right/wrong only | 65.1% ± 0.6% | 66.9% ± 1.8% | 83.5% ± 0.2% | 300,000 | 435 s |
+| Actor-critic + STDP features | stdp | right/wrong only | 82.1% ± 0.2% | 82.3% ± 0.1% | 83.1% ± 0.8% | 300,000 | 446 s |
+| AGREL (attention-gated), 1 hidden layer | pixels | right/wrong only | 93.2% ± 0.4% | 93.2% ± 0.4% | - | 300,000 | 14 s |
+| AGREL + sleep replay | pixels | right/wrong only | 95.3% ± 0.2% | 95.3% ± 0.2% | - | 300,000 | 44 s |
+| AGREL + STDP features + sleep replay | stdp | right/wrong only | 83.8% ± 0.3% | 84.1% ± 0.2% | 83.0% ± 0.5% | 300,000 | 486 s |
+| Spiking AGREL (eligibility traces) | pixels | right/wrong only | 93.0% ± 0.3% | 93.0% ± 0.3% | - | 300,000 | 90 s |
+| Spiking AGREL + STDP features (all spiking, all local) | stdp | right/wrong only | 79.3% ± 0.5% | 79.8% ± 0.2% | 83.5% ± 0.5% | 300,000 | 560 s |
+| Reward e-prop, symmetric feedback | pixels | right/wrong only | 78.9% ± 5.0% | 78.9% ± 5.1% | - | 300,000 | 89 s |
+| Hybrid: spiking net, surrogate gradients, reward only | pixels | right/wrong only | 92.0% ± 5.5% | 92.3% ± 5.4% | - | 300,000 | 166 s |
+| CEILING: logistic regression (uses labels) | pixels | labels (ceiling) | 92.5% ± 0.2% | 92.6% ± 0.1% | - | 300,000 | 14 s |
+| CEILING: backprop MLP (uses labels) | pixels | labels (ceiling) | 97.7% ± 0.1% | 97.8% ± 0.1% | - | 300,000 | 17 s |
+| CEILING: spiking net, surrogate gradients (uses labels) | pixels | labels (ceiling) | 97.7% ± 0.2% | 97.9% ± 0.0% | - | 300,000 | 162 s |
 
-Seeds per row: 1. *Feature probe: a label-trained readout on the same features, i.e. the most a perfect readout could get. It is a diagnostic, not a reward-only result.
+Seeds per row: 3. *Feature probe: a label-trained readout on the same features, i.e. the most a perfect readout could get. It is a diagnostic, not a reward-only result.
 
 ![mnist_bars.png](results/figures/mnist_bars.png)
 ![mnist_curves.png](results/figures/mnist_curves.png)
